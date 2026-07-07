@@ -1,0 +1,22 @@
+:host {
+  display: block;
+}
+
+.students-shell {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  align-content: start;
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background: #f5f7fa;
+}
+
+nimble-banner,
+app-students-table-header,
+app-students-table-filters,
+app-students-table-toolbar,
+app-students-table-grid {
+  width: 100%;
+}

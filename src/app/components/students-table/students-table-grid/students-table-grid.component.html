@@ -1,0 +1,54 @@
+<nimble-card>
+  <section class="panel-heading">
+    <div>
+      <strong>Student records</strong>
+      <div data-testid="table-caption">{{ filteredRowLabel() }}</div>
+    </div>
+
+    @if (loading()) {
+      <span class="loading-state">
+        <nimble-spinner appearance="accent"></nimble-spinner>
+        <span>Syncing</span>
+      </span>
+    }
+  </section>
+
+  <section class="panel-actions">
+    <nimble-button data-testid="open-create-drawer" (click)="create.emit()">
+      Create student
+    </nimble-button>
+  </section>
+
+  <nimble-table
+    #studentsTable
+    id-field-name="id"
+    selection-mode="multiple"
+    (selection-change)="selectionChange.emit($any($event).detail)"
+  >
+    <nimble-table-column-text column-id="id" field-name="id">
+      Student ID
+    </nimble-table-column-text>
+    <nimble-table-column-anchor
+      column-id="name"
+      label-field-name="name"
+      href-field-name="nameHref"
+    >
+      Name
+    </nimble-table-column-anchor>
+    <nimble-table-column-text column-id="department" field-name="department">
+      Department
+    </nimble-table-column-text>
+    <nimble-table-column-text column-id="interests" field-name="interestsDisplay">
+      Interests
+    </nimble-table-column-text>
+    <nimble-table-column-text
+      column-id="enrolment-date"
+      field-name="enrolmentDate"
+    >
+      Enrolment Date
+    </nimble-table-column-text>
+    <nimble-table-column-text column-id="status" field-name="statusLabel">
+      Status
+    </nimble-table-column-text>
+  </nimble-table>
+</nimble-card>

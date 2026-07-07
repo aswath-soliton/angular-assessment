@@ -1,0 +1,63 @@
+<nimble-card>
+  <section class="panel-heading">
+    <span>Filters</span>
+    <nimble-button
+      appearance="secondary"
+      data-testid="reset-filters-button"
+      (click)="reset.emit()"
+    >
+      Reset
+    </nimble-button>
+  </section>
+
+  <section class="filters-grid">
+    <label>
+      <span>Student name</span>
+      <nimble-text-field
+        #studentNameField
+        data-testid="filter-student-name"
+        [attr.value]="draftFilters().studentNameValue"
+        placeholder="Aanya Rao"
+        (input)="textFilterChange.emit({ field: 'studentNameValue', value: readValue(studentNameField) })"
+      ></nimble-text-field>
+    </label>
+
+    <label>
+      <span>Department</span>
+      <nimble-text-field
+        #departmentField
+        data-testid="filter-department"
+        [attr.value]="draftFilters().departmentValue"
+        placeholder="Computer Science"
+        (input)="textFilterChange.emit({ field: 'departmentValue', value: readValue(departmentField) })"
+      ></nimble-text-field>
+    </label>
+
+    <label>
+      <span>Enrolment date</span>
+      <nimble-text-field
+        #enrolmentDateField
+        data-testid="filter-enrolment-date"
+        type="date"
+        [attr.value]="draftFilters().enrolmentDateValue"
+        (input)="dateFilterChange.emit({ field: 'enrolmentDateValue', value: readValue(enrolmentDateField) })"
+      ></nimble-text-field>
+    </label>
+
+    <label>
+      <span>Refresh interval</span>
+      <nimble-select
+        #refreshIntervalSelect
+        data-testid="refresh-interval-select"
+        [attr.value]="draftRefreshInterval()"
+        (change)="refreshIntervalChange.emit(readNumberValue(refreshIntervalSelect))"
+      >
+        @for (option of refreshIntervalOptions(); track option.value) {
+          <nimble-list-option [attr.value]="option.value">
+            {{ option.label }}
+          </nimble-list-option>
+        }
+      </nimble-select>
+    </label>
+  </section>
+</nimble-card>

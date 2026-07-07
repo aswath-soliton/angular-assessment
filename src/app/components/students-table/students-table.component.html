@@ -1,0 +1,66 @@
+<nimble-theme-provider theme="light">
+  <nimble-label-provider-core></nimble-label-provider-core>
+  <nimble-label-provider-table></nimble-label-provider-table>
+
+  <section class="students-shell">
+    <app-students-table-header
+      [summary]="state.summary()"
+      [loading]="state.viewState().loading"
+      [pageTitle]="state.pageTitle"
+      [currentRefreshLabel]="state.currentRefreshLabel()"
+      [lastUpdatedLabel]="state.lastUpdatedLabel()"
+    ></app-students-table-header>
+
+    <app-students-table-filters
+      [draftFilters]="state.draftFilters()"
+      [draftRefreshInterval]="state.draftRefreshInterval()"
+      [refreshIntervalOptions]="state.refreshIntervalOptions"
+      (reset)="state.resetFilters()"
+      (textFilterChange)="state.updateTextFilterChange($event)"
+      (dateFilterChange)="state.updateDateFilterChange($event)"
+      (refreshIntervalChange)="state.updateRefreshIntervalValue($event)"
+    ></app-students-table-filters>
+
+    @if (state.viewState().errorMessage) {
+      <nimble-banner class="state-banner" open severity="error" prevent-dismiss title-hidden>
+        <span slot="title">Error</span>
+        {{ state.viewState().errorMessage }}
+      </nimble-banner>
+    }
+
+    <app-students-table-toolbar
+      [selectedCount]="state.selectedCount()"
+      [selectedCountLabel]="state.selectedCountLabel()"
+      [selectedNamesLabel]="state.selectedNamesLabel()"
+      [canViewSelected]="state.canViewSelected()"
+      [canEditSelected]="state.canEditSelected()"
+      [canDeleteSelected]="state.canDeleteSelected()"
+      (view)="state.openViewDrawerFromSelection()"
+      (edit)="state.openEditDrawerFromSelection()"
+      (delete)="state.openDeleteDrawerFromSelection()"
+      (clear)="state.clearSelection()"
+    ></app-students-table-toolbar>
+
+    <app-students-table-grid
+      [rows]="state.nimbleRows()"
+      [loading]="state.viewState().loading"
+      [filteredRowLabel]="state.filteredRowLabel()"
+      [selectedRecordIds]="state.selectedRecordIds()"
+      (create)="state.openCreateDrawer()"
+      (selectionChange)="state.handleSelectionChange($event)"
+    ></app-students-table-grid>
+
+    <app-student-drawer
+      [mode]="state.drawerMode()"
+      [selectedStudent]="state.selectedStudent()"
+      [studentForm]="state.studentForm"
+      [drawerSaving]="state.drawerSaving()"
+      [errorMessage]="state.drawerErrorText()"
+      [statusOptions]="state.statusOptions"
+      (close)="state.closeDrawer()"
+      (submit)="state.submitDrawer()"
+      (openDelete)="state.openDeleteDrawer($event)"
+      (formFieldChange)="state.updateStudentFormFieldValue($event.field, $event.value)"
+    ></app-student-drawer>
+  </section>
+</nimble-theme-provider>

@@ -1,0 +1,65 @@
+:host {
+  display: contents;
+}
+
+.drawer-scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.18);
+  z-index: 20;
+}
+
+.crud-drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(100%, 28rem);
+  z-index: 21;
+}
+
+.drawer-panel {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  height: 100%;
+  padding: 1rem;
+  background: #fff;
+  overflow-y: auto;
+}
+
+.drawer-header,
+.drawer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.drawer-header p {
+  margin: 0.5rem 0 0;
+}
+
+.drawer-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.75rem;
+}
+
+label {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.field-wide {
+  grid-column: 1 / -1;
+}
+
+small {
+  color: #8d1e24;
+}
+
+nimble-card,
+nimble-select,
+nimble-text-field {
+  width: 100%;
+}

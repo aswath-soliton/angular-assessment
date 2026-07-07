@@ -1,0 +1,32 @@
+  <nimble-toolbar aria-label="Student actions toolbar">
+    <span>Selected {{ selectedCountLabel() }}</span>
+    <span data-testid="selected-count">{{ selectedNamesLabel() }}</span>
+
+    <div class="selection-actions">
+      <nimble-button
+        appearance="secondary"
+        [disabled]="!canViewSelected()"
+        (click)="view.emit()"
+      >
+        View
+      </nimble-button>
+      <nimble-button
+        appearance="secondary"
+        [disabled]="!canEditSelected()"
+        (click)="edit.emit()"
+      >
+        Edit
+      </nimble-button>
+      <nimble-button
+        appearance="secondary"
+        [disabled]="!canDeleteSelected()"
+        (click)="delete.emit()"
+      >
+        Delete
+      </nimble-button>
+      <nimble-button appearance="secondary" (click)="clear.emit()">
+        Clear
+      </nimble-button>
+    </div>
+  </nimble-toolbar>
+

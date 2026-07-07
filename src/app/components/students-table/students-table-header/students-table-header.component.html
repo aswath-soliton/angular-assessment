@@ -1,0 +1,49 @@
+<header class="dashboard-header">
+  <nimble-card>
+    <section class="header-card">
+      <p class="section-label">Students</p>
+      <h1 data-testid="students-page-title">{{ pageTitle() }}</h1>
+      <p class="supporting-copy">Student operations dashboard powered by the local mock CRUD API.</p>
+
+      <section class="stats-grid" aria-label="Dashboard highlights">
+        <article class="stat-item">
+          <span>Current</span>
+          <strong>{{ summary().current }}</strong>
+        </article>
+        <article class="stat-item">
+          <span>Alumni</span>
+          <strong>{{ summary().alumni }}</strong>
+        </article>
+        <article class="stat-item">
+          <span>Upcoming</span>
+          <strong>{{ summary().upcoming }}</strong>
+        </article>
+      </section>
+    </section>
+  </nimble-card>
+
+  <nimble-card>
+    <section class="header-card">
+      <div class="card-heading">
+        <p class="section-label">Refresh status</p>
+        @if (loading()) {
+          <span class="refresh-indicator">
+            <nimble-spinner appearance="accent"></nimble-spinner>
+            <span>Refreshing</span>
+          </span>
+        }
+      </div>
+
+      <dl class="info-list" aria-label="Page information summary">
+        <div>
+          <dt>Auto-refresh</dt>
+          <dd>{{ currentRefreshLabel() }}</dd>
+        </div>
+        <div>
+          <dt>Last updated</dt>
+          <dd>{{ lastUpdatedLabel() }}</dd>
+        </div>
+      </dl>
+    </section>
+  </nimble-card>
+</header>

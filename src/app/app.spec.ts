@@ -1,6 +1,16 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 
+class MockNimbleTableElement extends HTMLElement {
+  setData(_data: readonly unknown[]): Promise<void> {
+    return Promise.resolve();
+  }
+}
+
+if (!customElements.get('nimble-table')) {
+  customElements.define('nimble-table', MockNimbleTableElement);
+}
+
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -14,10 +24,10 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render title', async () => {
+  it('should render the students table shell', () => {
     const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
+    fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, angular-assessment');
+    expect(compiled.querySelector('app-students-table')).not.toBeNull();
   });
 });

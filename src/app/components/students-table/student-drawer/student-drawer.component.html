@@ -1,0 +1,185 @@
+@if (isOpen()) {
+  <div class="drawer-scrim" (click)="close.emit()" aria-hidden="true"></div>
+  <aside
+    class="crud-drawer"
+    data-testid="student-drawer"
+    aria-label="Student CRUD drawer"
+    role="dialog"
+    aria-modal="true"
+  >
+    <section [class]="drawerToneClass()">
+      <section class="drawer-header">
+        <div>
+          <strong>{{ drawerTitle() }}</strong>
+          <p>{{ drawerSummary() }}</p>
+        </div>
+        <nimble-button appearance="secondary" (click)="close.emit()">
+          Close
+        </nimble-button>
+      </section>
+
+      @if (errorMessage()) {
+        <nimble-banner open severity="error" prevent-dismiss title-hidden data-testid="drawer-error">
+          <span slot="title">Error</span>
+          {{ errorMessage() }}
+        </nimble-banner>
+      }
+
+      @if (mode() === 'delete') {
+        <nimble-card data-testid="drawer-delete-card">
+          <strong>Selected record</strong>
+          <div>{{ drawerDeleteDetails() }}</div>
+        </nimble-card>
+      } @else {
+        <section class="drawer-form">
+          <label>
+            <span>Student name *</span>
+            <nimble-text-field
+              #drawerStudentNameField
+              data-testid="drawer-student-name"
+              [attr.value]="studentForm().controls.name.value"
+              [disabled]="isReadOnly()"
+              placeholder="Aanya Rao"
+              (input)="formFieldChange.emit({ field: 'name', value: readValue(drawerStudentNameField) })"
+            ></nimble-text-field>
+            @if (fieldError('name')) {
+              <small data-testid="field-error-name">{{ fieldError('name') }}</small>
+            }
+          </label>
+
+          <label>
+            <span>Department *</span>
+            <nimble-text-field
+              #drawerDepartmentField
+              data-testid="drawer-department"
+              [attr.value]="studentForm().controls.department.value"
+              [disabled]="isReadOnly()"
+              placeholder="Computer Science"
+              (input)="formFieldChange.emit({ field: 'department', value: readValue(drawerDepartmentField) })"
+            ></nimble-text-field>
+            @if (fieldError('department')) {
+              <small data-testid="field-error-department">{{ fieldError('department') }}</small>
+            }
+          </label>
+
+          <label>
+            <span>Enrolment date *</span>
+            <nimble-text-field
+              #drawerDateField
+              data-testid="drawer-enrolment-date"
+              type="date"
+              [attr.value]="studentForm().controls.enrolmentDate.value"
+              [disabled]="isReadOnly()"
+              [attr.min]="mode() === 'create' ? earliestCreateEnrolmentDate : null"
+              (input)="formFieldChange.emit({ field: 'enrolmentDate', value: readValue(drawerDateField) })"
+            ></nimble-text-field>
+            @if (fieldError('enrolmentDate')) {
+              <small data-testid="field-error-enrolment-date">{{ fieldError('enrolmentDate') }}</small>
+            }
+          </label>
+
+          <label>
+            <span>Status *</span>
+            <nimble-select
+              #drawerStatusField
+              data-testid="drawer-status"
+              [attr.value]="studentForm().controls.status.value"
+              [disabled]="isReadOnly()"
+              (change)="formFieldChange.emit({ field: 'status', value: readValue(drawerStatusField) })"
+            >
+              @for (option of statusOptions(); track option.value) {
+                <nimble-list-option [attr.value]="option.value">
+                  {{ option.label }}
+                </nimble-list-option>
+              }
+            </nimble-select>
+            @if (fieldError('status')) {
+              <small data-testid="field-error-status">{{ fieldError('status') }}</small>
+            }
+          </label>
+
+          <label class="field-wide">
+            <span>Interests</span>
+            <nimble-text-field
+              #drawerInterestsField
+              data-testid="drawer-interests"
+              [attr.value]="studentForm().controls.interestsText.value"
+              [disabled]="isReadOnly()"
+              placeholder="Machine Learning, Robotics, Badminton"
+              (input)="formFieldChange.emit({ field: 'interestsText', value: readValue(drawerInterestsField) })"
+            ></nimble-text-field>
+            @if (fieldError('interestsText')) {
+              <small data-testid="field-error-interests">{{ fieldError('interestsText') }}</small>
+            }
+          </label>
+        </section>
+      }
+
+      <section class="drawer-actions">
+        @if (mode() === 'edit') {
+          <nimble-button
+            appearance="secondary"
+            data-testid="drawer-open-delete"
+            [disabled]="drawerSaving()"
+            (click)="openDelete.emit(studentForm().controls.id.value)"
+          >
+            Delete
+          </nimble-button>
+          <nimble-button
+            appearance="secondary"
+            data-testid="drawer-cancel"
+            (click)="close.emit()"
+          >
+            Cancel
+          </nimble-button>
+          <nimble-button
+            data-testid="drawer-submit"
+            [disabled]="drawerSaving()"
+            (click)="submit.emit()"
+          >
+            {{ drawerPrimaryLabel() }}
+          </nimble-button>
+        } @else if (mode() === 'delete') {
+          <nimble-button
+            appearance="secondary"
+            data-testid="drawer-cancel"
+            (click)="close.emit()"
+          >
+            Cancel
+          </nimble-button>
+          <nimble-button
+            appearance="error"
+            data-testid="drawer-submit"
+            [disabled]="drawerSaving()"
+            (click)="submit.emit()"
+          >
+            {{ drawerPrimaryLabel() }}
+          </nimble-button>
+        } @else if (mode() === 'view') {
+          <nimble-button
+            appearance="secondary"
+            data-testid="drawer-cancel"
+            (click)="close.emit()"
+          >
+            Close
+          </nimble-button>
+        } @else {
+          <nimble-button
+            appearance="secondary"
+            data-testid="drawer-cancel"
+            (click)="close.emit()"
+          >
+            Cancel
+          </nimble-button>
+          <nimble-button
+            data-testid="drawer-submit"
+            [disabled]="drawerSaving() || studentForm().invalid"
+            (click)="submit.emit()"
+          >
+            {{ drawerPrimaryLabel() }}
+          </nimble-button>
+        }
+      </section>
+    </section>
+  </aside>
+}

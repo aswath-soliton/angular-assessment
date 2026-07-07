@@ -1,1 +1,19 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@ni/nimble-components/dist/fonts' as *;
+@use '@ni/nimble-components/dist/tokens' as *;
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: $ni-nimble-body-font-family;
+  font-size: $ni-nimble-body-font-size;
+  color: $ni-nimble-body-font-color;
+  background: $ni-nimble-application-background-color;
+}
+
+* {
+  box-sizing: border-box;
+}

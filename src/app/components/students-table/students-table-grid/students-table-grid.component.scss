@@ -1,0 +1,35 @@
+:host {
+  display: block;
+}
+
+.panel-heading,
+.panel-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.panel-heading {
+  margin-bottom: 1rem;
+}
+
+.panel-actions {
+  margin-bottom: 1rem;
+}
+
+.loading-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+nimble-table {
+  width: 100%;
+}
+
+nimble-spinner {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
